@@ -1,33 +1,108 @@
 .signup-container {
   position: relative;
   width: 100%;
-  height: 100%;
+  min-height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
-  animation: gradient 15s ease infinite;
-  -webkit-animation: gradient 15s ease infinite;
-  background-size: 200% 200%;
+  /* tepada rasm uchun joy */
+  padding: 100px 16px 48px;
+  box-sizing: border-box;
+  background: #ffffff;
+  font-family: "Nunito", "Pretendard", sans-serif;
+  color: var(--petman-dark, #2b2118);
 }
 
 .signup-container a {
   text-decoration: none;
-  color: black;
+  color: var(--petman-primary-dark, #8a3d08);
 }
 
+/* Forma: tepa chegarasi yo'q, chunki rasmning "qirg'og'i" shu yerda */
 .signup-container .signup-frame {
   position: relative;
-  width: 420px;
+  width: 650px;
+  max-width: 100%;
   height: auto;
   display: flex;
   flex-direction: column;
-  border-radius: 10px;
+  box-sizing: border-box;
+  padding: 56px 36px 36px;
   background: #ffffff;
-  padding: 25px;
+  border: 2px solid var(--petman-border, #eadfcb);
+  border-top: 0;
+  border-radius: 0 0 24px 24px;
+  box-shadow: 0 18px 40px -18px rgba(43, 33, 24, 0.25);
 }
 
+/* Mo'ralab turgan hayvonlar rasmi */
+.signup-container .signup-pets {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  /* rasmdagi oq chiziq (66%) kartaning tepa chetiga to'g'ri keladi */
+  transform: translateY(-65.97%);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 42%),
+    linear-gradient(
+      to right,
+      transparent 0%,
+      #000 10%,
+      #000 90%,
+      transparent 100%
+    );
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 42%),
+    linear-gradient(
+      to right,
+      transparent 0%,
+      #000 10%,
+      #000 90%,
+      transparent 100%
+    );
+  mask-composite: intersect;
+}
+
+/* Sarlavha */
+.signup-container .signup-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.signup-container .signup-top > span {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--petman-dark, #2b2118);
+}
+
+.signup-container .signup-top div,
+.signup-container .signup-top p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--petman-muted, #6b5a47);
+}
+
+.signup-container .signup-top a {
+  font-weight: 800;
+}
+
+.signup-container .signup-top a:hover {
+  text-decoration: underline;
+}
+
+/* Inputlar */
 .signup-container .signup-frame .sign-input-frame {
   position: relative;
   width: 100%;
@@ -38,36 +113,44 @@
 
 .signup-container .sign-input-frame .sign-up-frame {
   position: relative;
-  margin-top: 15px;
-  width: 49%;
+  margin-top: 16px;
+  width: 48.5%;
   height: auto;
   display: flex;
   flex-direction: column;
 }
 
 .signup-container .sign-up-frame label {
-  margin-bottom: 0px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
+  margin-bottom: 0;
+  font-weight: 700;
+  font-size: 15px;
   line-height: 18px;
+  color: var(--petman-dark, #2b2118);
 }
 
 .signup-container .sign-up-frame input {
   position: relative;
-  margin-top: 10px;
-  padding-left: 20px;
+  margin-top: 8px;
+  padding: 0 16px;
   width: 100%;
-  height: 55px;
-  background: #f6f5f5;
-  border: 1px solid #dddddd;
-  border-radius: 8px;
+  height: 52px;
+  background: #ffffff;
+  border: 2px solid var(--petman-border, #eadfcb);
+  border-radius: 12px;
+  color: var(--petman-dark, #2b2118);
+  font: inherit;
+  outline: none;
+  transition: border-color 0.2s;
 }
 
+.signup-container .sign-up-frame input:focus {
+  border-color: var(--petman-primary, #c2570c);
+}
+
+/* Rasm yuklash */
 .signup-container .media-frame {
   position: relative;
-  margin-top: 15px;
+  margin-top: 20px;
   width: 100%;
   height: 250px;
   display: flex;
@@ -77,10 +160,12 @@
 
 .signup-container .media-frame .upload-img-frame {
   position: relative;
-  width: 275px;
+  width: 250px;
   height: 93%;
   display: flex;
-  border-radius: 15px;
+  border: 2px dashed var(--petman-border, #eadfcb);
+  border-radius: 16px;
+  object-fit: cover;
 }
 
 .signup-container .upload-img-frame .delete-img {
@@ -93,13 +178,13 @@
   justify-content: center;
   align-items: center;
   background: #ffffff;
-  box-shadow: 0px 6px 15px rgba(64, 79, 104, 0.05);
-  border-radius: 8px;
+  box-shadow: 0 6px 15px rgba(43, 33, 24, 0.1);
+  border-radius: 10px;
 }
 
 .signup-container .media-frame .upload-container {
   position: relative;
-  margin-left: 30px;
+  margin-left: 24px;
   width: 75%;
   height: 100%;
   display: flex;
@@ -107,12 +192,10 @@
 }
 
 .signup-container .media-text {
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 500;
+  font-weight: 700;
   font-size: 16px;
   line-height: 18px;
-  color: #140342;
+  color: var(--petman-dark, #2b2118);
 }
 
 .signup-container .file-box input[type="file"] {
@@ -127,65 +210,94 @@
 }
 
 .signup-container .file-box label {
-  margin-bottom: 0px;
+  margin-bottom: 0;
   width: 138px;
-  height: 55px;
-
+  height: 52px;
+  cursor: pointer;
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #6a7a99;
-  border-radius: 0px 8px 8px 0px;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
+  background: var(--petman-primary, #c2570c);
+  border-radius: 0 12px 12px 0;
+  font-weight: 700;
   font-size: 15px;
-  line-height: 26px;
   color: #ffffff;
+  transition: background 0.2s;
+}
+
+.signup-container .file-box label:hover {
+  background: var(--petman-primary-dark, #8a3d08);
 }
 
 .signup-container .file-box .upload-name {
   position: relative;
-  padding: 20px;
+  padding: 0 16px;
   width: 85%;
-  height: 55px;
+  height: 52px;
   display: flex;
   background: #ffffff;
-  border: 1px solid #dddddd;
-  border-radius: 8px 0px 0px 8px;
+  border: 2px solid var(--petman-border, #eadfcb);
+  border-right: 0;
+  border-radius: 12px 0 0 12px;
+  color: var(--petman-muted, #6b5a47);
 }
 
 .signup-container .thumbnail-desc {
-  margin-top: 25px;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 26px;
-  color: #4f547b;
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 24px;
+  color: var(--petman-muted, #6b5a47);
 }
 
-/* Background animation */
-@-webkit-keyframes gradient {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+/* Tugma */
+.signup-container .signup-btn {
+  margin-top: 24px;
+  width: 100%;
+  height: 54px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--petman-primary, #c2570c);
+  font-size: 17px;
+  font-weight: 800;
+  color: #ffffff;
+  transition:
+    background 0.2s,
+    transform 0.1s;
 }
 
-@keyframes gradient {
-  0% {
-    background-position: 0% 50%;
+.signup-container .signup-btn:hover {
+  background: var(--petman-primary-dark, #8a3d08);
+}
+
+.signup-container .signup-btn:active {
+  transform: scale(0.98);
+}
+
+/* Mobil */
+@media (max-width: 640px) {
+  .signup-container {
+    padding-top: 70px;
   }
-  50% {
-    background-position: 100% 50%;
+  .signup-container .signup-frame {
+    padding: 40px 20px 28px;
   }
-  100% {
-    background-position: 0% 50%;
+  .signup-container .signup-frame .sign-input-frame {
+    flex-direction: column;
+  }
+  .signup-container .sign-input-frame .sign-up-frame {
+    width: 100%;
+  }
+  .signup-container .media-frame {
+    flex-direction: column;
+    height: auto;
+    gap: 16px;
+  }
+  .signup-container .media-frame .upload-img-frame {
+    width: 100%;
+    height: 200px;
+  }
+  .signup-container .media-frame .upload-container {
+    margin-left: 0;
+    width: 100%;
   }
 }

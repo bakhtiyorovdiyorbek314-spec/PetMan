@@ -1,5 +1,6 @@
 import express from "express";
 import path from "path";
+import cors from "cors";
 import router from "./router";
 import routerAdmin from "./router-admin";
 import morgan from "morgan";
@@ -25,6 +26,12 @@ app.use("/uploads", express.static("./uploads"));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(cookieParser());
+app.use(
+  cors({
+    credentials: true,
+    origin: true,
+  }),
+);
 app.use(morgan(MORGAN_FORMAT));
 
 /**2- SESSIONS **/

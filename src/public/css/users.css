@@ -1,110 +1,219 @@
 .users-container {
   position: relative;
-  width: auto;
-  height: auto;
-  min-width: 100%;
+  display: flex;
+  width: 100%;
   min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background: linear-gradient(-45deg, #110303bf, #e37813, #011c1aba, #968383);
+  font-family: "Nunito", "Pretendard", sans-serif;
+  color: var(--petman-dark, #2b2118);
+  background: var(--petman-cream, #fff8ec);
 }
 
-.users-container a {
-  text-decoration: none;
-  color: #000000;
-}
-
-.users-container .nav-item a {
-  color: #e3c08d;
-}
-
-.users-container .nav-item a.disabled {
-  color: #898071;
-}
-
+/* Sidebar */
 .users-container .navigation-menu {
-  position: absolute;
-  z-index: 10000;
-  top: 1%;
-  color: #efefee;
-  font-size: 40px;
-  font-family: monospace;
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  align-self: stretch;
+  width: 220px;
+  padding: 24px 16px;
+  box-sizing: border-box;
+  background: var(--petman-cream, #fff8ec);
+  border-right: 1px solid var(--petman-border, #eadfcb);
 }
 
+.users-container .navigation-menu .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 20px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--petman-border, #eadfcb);
+}
+
+.users-container .navigation-menu .brand-logo {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--petman-border, #eadfcb);
+}
+.users-container .navigation-menu .brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.users-container .navigation-menu .brand-name {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--petman-dark, #2b2118);
+}
+.users-container .navigation-menu .brand-sub {
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--petman-primary, #c2570c);
+}
+
+.users-container .navigation-menu .nav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: flex-start !important;
+  align-content: flex-start;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+}
+.users-container .navigation-menu .nav-item {
+  margin: 0;
+}
+
+.users-container .navigation-menu .nav-logout {
+  margin-top: auto;
+}
+
+.users-container .navigation-menu .nav-link {
+  display: block;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-weight: 700;
+  color: var(--petman-dark, #2b2118);
+  transition: background 0.2s;
+}
+
+.users-container .navigation-menu .nav-link:hover {
+  background: rgba(194, 87, 12, 0.1);
+  color: var(--petman-primary-dark, #8a3d08);
+}
+
+.users-container .navigation-menu .nav-link.active {
+  background: var(--petman-sidebar-active, #f2b05e);
+  color: #ffffff;
+  font-weight: 800;
+}
+
+/* Main area */
 .users-container .users-frame {
-  position: relative;
-  padding-bottom: 80px;
-  width: 100%;
-  height: auto;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  flex: 1;
+  min-width: 0;
+  padding: 32px;
 }
 
-.users-container .users-frame .board {
-  position: relative;
-  margin-top: 100px;
-  width: 1320px;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.users-container .board .dishes-table {
-  position: relative;
-  width: 100%;
-  height: auto;
-  margin-top: 30px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.users-container .board .user-table {
-  position: relative;
-  width: 85%;
-  height: auto;
-  margin-top: 30px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.users-container .board {
+  background: transparent;
+  color: var(--petman-muted, #6b5a47);
 }
 
 .users-container .header-name {
-  font-family: "Source Serif Pro";
-  font-style: normal;
-  font-weight: 400;
+  display: block;
   font-size: 30px;
-  line-height: 25px;
-  color: #ffffff;
+  font-weight: 800;
+  color: var(--petman-dark, #2b2118);
 }
 
-.users-container select:focus {
-  min-width: 90%;
-  width: auto;
+/* Table */
+.users-container .table {
+  margin-bottom: 20px;
+  background: #ffffff;
+  border: 2px solid var(--petman-border, #eadfcb);
+  border-radius: 20px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+}
+
+.users-container .table th {
+  padding: 12px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--petman-border, #eadfcb);
+  background: transparent;
+  font-size: 13px;
+  text-align: left;
+  color: var(--petman-muted, #6b5a47);
+}
+
+.users-container .table td {
+  padding: 14px 16px;
+  vertical-align: middle;
+  border: 0;
+  border-top: 1px solid var(--petman-border, #eadfcb);
+  color: var(--petman-dark, #2b2118);
+}
+
+.users-container .table tbody:first-of-type td {
+  border-top: 0;
+}
+
+.users-container .table-hover tbody tr:hover {
+  background: rgba(242, 176, 94, 0.15);
 }
 
 .users-container .spec-select {
-  position: relative;
-  padding: 0px 7px;
-  /*width: 100%;*/
-  height: 27px;
+  padding: 6px 14px;
+  border: 2px solid var(--petman-border, #eadfcb);
+  border-radius: 10px;
   background: #ffffff;
-  border: 1px solid #dddddd;
-  border-radius: 8px;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 26px;
-  color: #4f547b;
+  font: inherit;
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
 }
 
-.users-container table td,
-table th {
-  text-align: center;
-  vertical-align: middle;
+.users-container .spec-select:focus {
+  border-color: var(--petman-primary, #c2570c);
+}
+
+/* Mobile: sidebar tepaga o'tadi */
+@media (max-width: 860px) {
+  .users-container {
+    flex-direction: column;
+  }
+  .users-container .navigation-menu {
+    width: 100%;
+    border-right: 0;
+    border-bottom: 1px solid var(--petman-border, #eadfcb);
+  }
+  .users-container .navigation-menu .nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .users-container .navigation-menu .nav-logout {
+    margin-top: 0;
+  }
+  .users-container .users-frame {
+    padding: 20px;
+    overflow-x: auto;
+  }
+}
+
+/* ===== Orqa fon rasmi (o'ng tomon) ===== */
+.users-container::before,
+.users-container::after {
+  content: "";
+  position: fixed;
+  /* chap tomoni sidebar ostida yashirinadi, qolgan chetlar ekrandan tashqarida */
+  inset: -20px -20px -20px 200px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.users-container::before {
+  background: url("/img/pet-img-2.jpeg") center / cover no-repeat;
+  filter: blur(0);
+  transition: filter 0.5s ease;
+}
+
+/* Rasm ustidagi yumshatuvchi qatlam: yorqinlikni pasaytiradi */
+.users-container::after {
+  background: rgba(255, 248, 236, 0.55);
+  transition: background 0.5s ease;
+}
+
+/* Sidebar va asosiy qism rasmdan yuqorida turadi */
+.users-container > * {
+  position: relative;
+  z-index: 1;
 }

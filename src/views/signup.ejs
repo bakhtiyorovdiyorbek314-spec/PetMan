@@ -11,23 +11,27 @@
       enctype="multipart/form-data"
     >
       <div class="signup-frame" style="width: 650px">
+        <img
+          class="signup-pets"
+          src="/img/signup-bg.jpeg"
+          alt=""
+          aria-hidden="true"
+        />
+
         <div class="signup-top">
           <span>Signup</span>
-          <div>Go back <a href="/admin" style="color: #6440fb">Home</a></div>
-          <p>
-            Already signed up?
-            <a href="/admin/login" style="color: #6440fb">Login</a>
-          </p>
+          <div>Go back <a href="/admin">Home</a></div>
+          <p>Already signed up? <a href="/admin/login">Login</a></p>
         </div>
 
         <div class="sign-input-frame" style="justify-content: space-between">
           <div class="sign-up-frame">
-            <label>Restaurant *</label>
+            <label>Shop *</label>
             <input
               type="text"
               name="memberNick"
               class="member-nick"
-              placeholder="Username"
+              placeholder="Shop name"
               value=""
             />
           </div>
@@ -69,7 +73,7 @@
           <div class="media-frame">
             <img class="upload-img-frame" src="/img/default.jpeg" />
             <div class="upload-container">
-              <span class="media-text">Product image</span>
+              <span class="media-text">Shop image</span>
               <div
                 class="file-box bs3-primary preview-image"
                 style="margin-top: 25px; display: flex"
@@ -90,8 +94,8 @@
                 />
               </div>
               <p class="thumbnail-desc">
-                Please upload restaurant image.<br />
-                Attention only:.jpg, .jpeg, or .png. <br />
+                Please upload your shop image.<br />
+                Attention only: .jpg, .jpeg, or .png <br />
                 formats allowed!
               </p>
             </div>
@@ -106,14 +110,6 @@
       </div>
     </form>
   </div>
-
-  <!-- <script>
-    $(function () {
-      $("input").click(function () {
-        alert("CLICK");
-      });
-    });
-  </script> -->
 
   <script type="text/javascript" src="/js/signup.js"></script>
 </body>

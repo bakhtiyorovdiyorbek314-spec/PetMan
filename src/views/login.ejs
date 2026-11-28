@@ -6,21 +6,16 @@
   <form class="login-container" action="/admin/login" METHOD="POST">
     <div class="login-frame">
       <div class="login-top">
-        <span>Enter</span>
-        <div>Go back <a href="/admin" style="color: #6440fb">Home</a></div>
-        <p>
-          Not registered yet?
-          <a href="/admin/signup" style="color: #6440fb">Signup</a>
-        </p>
+        <div>Go back <a href="/admin">Home</a></div>
       </div>
       <div class="login-input-frame">
         <div class="login-input-container">
-          <label>Restaurant *</label>
+          <label>Shop *</label>
           <input
             type="text"
             name="memberNick"
             class="member-nick"
-            placeholder="Username"
+            placeholder="Shop name"
             value=""
             required
           />
@@ -38,6 +33,9 @@
         </div>
       </div>
       <button class="login-btn btn" name="login" type="submit">Login</button>
+      <p class="login-bottom">
+        Not registered yet? <a href="/admin/signup">Signup</a>
+      </p>
     </div>
   </form>
 </body>

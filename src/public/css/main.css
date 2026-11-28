@@ -1,7 +1,54 @@
+:root {
+  --petman-cream: #fff8ec;
+  --petman-primary: #e0447a;
+  --petman-primary-dark: #8a3d08;
+  --petman-dark: #2b2118;
+  --petman-muted: #6b5a47;
+  --petman-border: #eae5cb;
+  --petman-card: #ffffff;
+  --petman-sidebar: #6b3e1b;
+  --petman-sidebar-active: #e0447a;
+  --petman-accent: #4aa3df;
+  --petman-radius: 20px;
+  --petman-shadow: 0 4px 14px rgba(43, 33, 24, 0.08);
+}
+
 html,
 body {
   padding: 0;
   margin: 0;
   height: 100%;
   width: 100%;
+}
+
+body {
+  font-family: "Nunito", "Pretendard", sans-serif;
+  background: var(--petman-cream);
+  color: var(--petman-dark);
+}
+
+a {
+  color: var(--petman-primary-dark);
+}
+a:hover {
+  color: var(--petman-primary);
+}
+
+.btn {
+  border-radius: 999px;
+  font-weight: 700;
+}
+.btn-primary {
+  background: var(--petman-primary);
+  border-color: var(--petman-primary);
+}
+.btn-primary:hover,
+.btn-primary:focus {
+  background: var(--petman-primary-dark);
+  border-color: var(--petman-primary-dark);
+}
+
+.form-control:focus {
+  border-color: var(--petman-primary);
+  box-shadow: 0 0 0 0.2rem rgba(244, 163, 64, 0.25);
 }
