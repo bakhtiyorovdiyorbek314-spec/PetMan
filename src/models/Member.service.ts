@@ -128,7 +128,7 @@ class MemberService {
       .exec();
   }
 
-  /**SSR */
+  /**SSR *************************************************/
   // TODO:
   public async processSignup(input: MemberInput): Promise<Member> {
     const exist = await this.memberModel

@@ -1,8 +1,6 @@
 import dotenv from "dotenv";
 dotenv.config();
 
-// console.log("PORT:", process.env.PORT);
-
 // console.log("MONGO_URL:", process.env.MONGO_URL);
 //TCP1
 import mongoose from "mongoose";
@@ -14,7 +12,7 @@ mongoose
     console.log("MongoDB connection succeed");
     const PORT = process.env.PORT ?? 3004;
     app.listen(PORT, function () {
-      console.info(`The server is running successfullyon  port: ${PORT}`);
+      console.info(`The server is running successfully on  port: ${PORT}`);
       console.info(`Admin project on http://localhost:${PORT}/admin\n`);
     });
   })
